@@ -69,7 +69,8 @@ HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=5 \
   CMD curl -fsS http://localhost:5173/ || exit 1
 
 # Start the built app with Vite's Cloudflare preview server
-CMD ["pnpm", "run", "dockerstart"]
+CMD ["npx", "react-router", "dev", "--host", "0.0.0.0", "--port", "5173"]
+
 
 
 # ---- development stage ----
@@ -88,4 +89,5 @@ ENV VITE_LOG_LEVEL=${VITE_LOG_LEVEL} \
 # Example: docker run -e OPENAI_API_KEY=your_key_here ...
 
 RUN mkdir -p /app/run
-CMD ["pnpm", "run", "dev", "--host"]
+CMD ["npx", "react-router", "dev", "--host", "0.0.0.0", "--port", "5173"]
+
